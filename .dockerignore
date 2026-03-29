@@ -1,0 +1,47 @@
+# Git
+.git
+.gitignore
+
+# Node
+frontend/node_modules
+backend/node_modules
+node_modules
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.yml
+docker-compose.override.yml
+Dockerfile
+.dockerignore
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+backend/storage/logs/*.log
+
+# Testing
+backend/tests
+backend/.phpunit.result.cache
+backend/phpunit.xml
+
+# Dev tools
+backend/vendor
+frontend/dist
+
+# Docs
+*.md
+!README.md
+LICENSE

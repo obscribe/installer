@@ -1,0 +1,59 @@
+{$DOMAIN} {
+	# Serve static frontend assets directly
+	root * /var/www/html/public
+
+	# Encode responses
+	encode gzip zstd
+
+	# Handle static files first
+	@static file
+	handle @static {
+		file_server
+	}
+
+	# Pass PHP requests to PHP-FPM
+	@phpFiles path *.php
+	handle @phpFiles {
+		php_fastcgi app:9000
+	}
+
+	# API routes → PHP-FPM (via index.php)
+	@api path /api/*
+	handle @api {
+		php_fastcgi app:9000
+	}
+
+	# Sanctum/auth routes → PHP-FPM
+	@sanctum path /sanctum/*
+	handle @sanctum {
+		php_fastcgi app:9000
+	}
+
+	# Storage files (served by Caddy directly)
+	@storage path /storage/*
+	handle @storage {
+		file_server
+	}
+
+	# Everything else → SPA (serve index.html)
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Security headers
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		-Server
+	}
+
+	# Logging
+	log {
+		output stdout
+		format console
+	}
+}
